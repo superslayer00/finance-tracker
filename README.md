@@ -2,6 +2,10 @@
 
 Application web de gestion de finances personnelles : suivi des transactions, budgets mensuels, objectifs d'épargne et statistiques. Interface en français, données stockées localement dans le navigateur (aucun compte, aucun serveur).
 
+🔗 **[Essayer la démo en ligne](https://superslayer00.github.io/finance-tracker/)** — aucune installation nécessaire.
+
+[![Déploiement GitHub Pages](https://github.com/superslayer00/finance-tracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/superslayer00/finance-tracker/actions/workflows/deploy.yml)
+
 > Projet personnel réalisé dans le cadre de ma 3e année de développement web, pour pratiquer React et TypeScript sur une application complète.
 
 ## Pourquoi ce projet ?

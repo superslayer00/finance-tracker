@@ -1,0 +1,29 @@
+# Dépendances
+node_modules
+
+# Outil de développement local
+.freebuff/
+
+# Build
+dist
+dist-ssr
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Éditeur / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Environnement
+.env
+.env.*

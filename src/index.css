@@ -1,0 +1,67 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f6f1e7;
+  --color-ink: #1d1a16;
+  --color-muted: #6b6357;
+  --color-line: rgba(29, 26, 22, 0.16);
+  --color-forest: #1e5b45;
+  --color-brick: #a63b26;
+  --color-ochre: #8a5e12;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-[0.66rem] font-medium uppercase tracking-[0.16em] text-muted;
+  }
+
+  .field {
+    @apply w-full rounded-none border-0 border-b border-line bg-transparent px-0 py-1.5 text-[0.95rem] focus:border-ink;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center border border-ink bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-transparent hover:text-ink;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center border border-line bg-transparent px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-ink;
+  }
+}

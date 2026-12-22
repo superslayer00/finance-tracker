@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import Budgets from './components/Budgets'
-import Charts from './components/Charts'
 import Goals from './components/Goals'
-import TransactionForm from './components/TransactionForm'
-import TransactionList from './components/TransactionList'
+import Overview from './components/Overview'
+import Transactions from './components/Transactions'
 import {
   currentMonth,
   formatEuro,
@@ -89,86 +88,60 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen">
-      <header className="mx-auto max-w-6xl px-5 pt-8 pb-8 sm:px-8 sm:pt-12">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-ink pb-2 text-[0.68rem] uppercase tracking-[0.18em] text-muted">
-          <span>Finance Tracker</span>
-          <span className="normal-case tracking-normal">Carnet de comptes · rien ne quitte ce navigateur</span>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
-          <div>
-            <h1 className="font-display text-5xl leading-[0.95] font-semibold tracking-[-0.01em] break-words sm:text-6xl md:text-7xl">
-              {monthLabel(month)}
-            </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setMonth(shiftMonth(month, -1))}
-                aria-label="Mois précédent"
-                className="btn-quiet h-9 w-9 px-0 text-base"
-              >
-                ‹
-              </button>
-              <button
-                type="button"
-                onClick={() => setMonth(shiftMonth(month, 1))}
-                aria-label="Mois suivant"
-                className="btn-quiet h-9 w-9 px-0 text-base"
-              >
-                ›
-              </button>
-              {month !== currentMonth() ? (
-                <button
-                  type="button"
-                  onClick={() => setMonth(currentMonth())}
-                  className="ml-1 text-sm text-muted underline underline-offset-4 hover:text-ink"
-                >
-                  Revenir au mois en cours
-                </button>
-              ) : null}
-            </div>
-          </div>
-
-          <dl className="flex flex-wrap gap-x-10 gap-y-5">
-            <div>
-              <dt className="label">Solde total</dt>
-              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums sm:text-3xl">
-                {formatEuro(totalBalance(data.transactions))}
-              </dd>
-            </div>
-            <div>
-              <dt className="label">Revenus du mois</dt>
-              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-forest sm:text-3xl">
-                {formatEuro(summary.income)}
-              </dd>
-            </div>
-            <div>
-              <dt className="label">Dépenses du mois</dt>
-              <dd className="mt-1 font-display text-2xl font-semibold tabular-nums text-brick sm:text-3xl">
-                {formatEuro(summary.expense)}
-              </dd>
-            </div>
-          </dl>
+    <div className="app">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <span className="brand">Finance Tracker</span>
+          <span className="topbar-note">Comptes personnels</span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
-          <section aria-labelledby="releve" className="min-w-0">
-            <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-2">
-              <h2 id="releve" className="font-display text-2xl font-semibold">
-                Relevé du mois
-              </h2>
-              <span className="text-xs text-muted tabular-nums">
-                {monthLines.length} ligne{monthLines.length > 1 ? 's' : ''}
-              </span>
-            </div>
-            <TransactionForm onAdd={addTransaction} />
-            <TransactionList items={monthLines} month={month} onDelete={removeTransaction} />
-          </section>
+      <main className="page">
+        <div className="page-head">
+          <div className="month-nav">
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setMonth(shiftMonth(month, -1))}
+              aria-label="Mois précédent"
+            >
+              ‹
+            </button>
+            <h1>{monthLabel(month)}</h1>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setMonth(shiftMonth(month, 1))}
+              aria-label="Mois suivant"
+            >
+              ›
+            </button>
+            {month !== currentMonth() ? (
+              <button type="button" className="link-btn" onClick={() => setMonth(currentMonth())}>
+                Revenir au mois en cours
+              </button>
+            ) : null}
+          </div>
+        </div>
 
-          <div className="min-w-0 space-y-14">
+        <dl className="stats">
+          <div className="stat">
+            <dt>Solde total</dt>
+            <dd>{formatEuro(totalBalance(data.transactions))}</dd>
+          </div>
+          <div className="stat">
+            <dt>Revenus du mois</dt>
+            <dd className="pos">{formatEuro(summary.income)}</dd>
+          </div>
+          <div className="stat">
+            <dt>Dépenses du mois</dt>
+            <dd>{formatEuro(summary.expense)}</dd>
+          </div>
+        </dl>
+
+        <div className="columns">
+          <Transactions items={monthLines} month={month} onAdd={addTransaction} onDelete={removeTransaction} />
+          <aside className="side">
             <Budgets
               budgets={data.budgets}
               transactions={data.transactions}
@@ -177,16 +150,16 @@ export default function App() {
               onRemove={removeBudget}
             />
             <Goals goals={data.goals} onAdd={addGoal} onAdjust={adjustGoal} onRemove={removeGoal} />
-          </div>
+          </aside>
         </div>
 
-        <Charts transactions={data.transactions} month={month} />
+        <Overview transactions={data.transactions} month={month} />
       </main>
 
-      <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-6 text-xs text-muted sm:px-8">
+      <footer className="page-footer">
+        <div className="footer-inner">
           <span>Finance Tracker · les données restent dans ce navigateur.</span>
-          <button type="button" onClick={resetData} className="underline underline-offset-4 hover:text-ink">
+          <button type="button" className="link-btn" onClick={resetData}>
             Recharger les exemples
           </button>
         </div>

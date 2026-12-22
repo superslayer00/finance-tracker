@@ -17,17 +17,6 @@ export const CATEGORIES: Record<TransactionType, string[]> = {
   income: ['Salaire', 'Freelance', 'Aide', 'Autre'],
 }
 
-/** Couleurs des parts du graphique (une par catégorie de dépense). */
-export const CATEGORY_COLORS: Record<string, string> = {
-  Alimentation: '#1e5b45',
-  Logement: '#3f5f7a',
-  Transport: '#a63b26',
-  Loisirs: '#8a5e12',
-  Santé: '#5c6b4f',
-  Abonnements: '#7a4e3a',
-  Autre: '#6b6357',
-}
-
 /* ---------- Dates et formats ---------- */
 
 export function round2(value: number): number {

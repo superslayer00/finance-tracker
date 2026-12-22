@@ -29,26 +29,23 @@ function GoalRow({
   }
 
   return (
-    <li>
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="text-[0.97rem] font-medium">{goal.name}</span>
-        <span className="text-sm tabular-nums">
-          {formatEuro(goal.saved)} <span className="text-muted">/ {formatEuro(goal.target)}</span>
+    <div className="item">
+      <div className="item-head">
+        <strong>{goal.name}</strong>
+        <span className="item-amount mono">
+          {formatEuro(goal.saved)} <span>/ {formatEuro(goal.target)}</span>
         </span>
       </div>
-      <div className="mt-2 h-1.5 w-full bg-line">
-        <div
-          className={`h-full ${progress.reached ? 'bg-forest' : 'bg-ink'}`}
-          style={{ width: `${progress.ratio * 100}%` }}
-        />
+      <div className="progress">
+        <span className={progress.reached ? 'done' : ''} style={{ width: `${progress.ratio * 100}%` }} />
       </div>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
-        <span className={progress.reached ? 'font-medium text-forest' : 'text-muted'}>
+      <div className="item-foot">
+        <span className={progress.reached ? 'done-text' : ''}>
           {progress.reached
             ? 'Objectif atteint'
             : `${Math.round(progress.ratio * 100)} % · reste ${formatEuro(progress.remaining)}`}
         </span>
-        <div className="flex items-center gap-2">
+        <div className="goal-actions">
           <input
             type="number"
             min="0.01"
@@ -58,26 +55,25 @@ function GoalRow({
             onChange={(event) => setAmount(event.target.value)}
             aria-label={`Montant pour ${goal.name}`}
             placeholder="Montant"
-            className="field w-20 text-right tabular-nums"
           />
-          <button type="button" onClick={() => adjust(1)} className="underline underline-offset-4 hover:text-forest">
+          <button type="button" className="btn-quiet" onClick={() => adjust(1)}>
             Verser
           </button>
-          <button type="button" onClick={() => adjust(-1)} className="underline underline-offset-4 hover:text-brick">
-            Reprendre
+          <button type="button" className="btn-quiet" onClick={() => adjust(-1)}>
+            Retirer
           </button>
           <button
             type="button"
+            className="icon-btn"
             onClick={() => onRemove(goal.id)}
-            aria-label={`Supprimer l'objectif ${goal.name}`}
+            aria-label={`Supprimer l’objectif ${goal.name}`}
             title="Supprimer"
-            className="text-base leading-none text-muted hover:text-brick"
           >
             ×
           </button>
         </div>
       </div>
-    </li>
+    </div>
   )
 }
 
@@ -95,59 +91,50 @@ export default function Goals({ goals, onAdd, onAdjust, onRemove }: Props) {
   }
 
   return (
-    <section aria-labelledby="objectifs">
-      <div className="flex items-baseline justify-between gap-4 border-b border-ink pb-2">
-        <h2 id="objectifs" className="font-display text-2xl font-semibold">
-          Objectifs d’épargne
-        </h2>
-        <span className="text-xs text-muted">
+    <section className="panel" aria-labelledby="objectifs-titre">
+      <div className="panel-head">
+        <h2 id="objectifs-titre">Objectifs d’épargne</h2>
+        <span className="panel-count">
           {goals.length} objectif{goals.length > 1 ? 's' : ''}
         </span>
       </div>
 
       {goals.length === 0 ? (
-        <p className="mt-5 text-sm text-muted">Aucun objectif. Ajoutez-en un ci-dessous.</p>
+        <p className="empty">Aucun objectif pour l’instant.</p>
       ) : (
-        <ul className="mt-6 space-y-6">
+        <div className="items">
           {goals.map((goal) => (
             <GoalRow key={goal.id} goal={goal} onAdjust={onAdjust} onRemove={onRemove} />
           ))}
-        </ul>
+        </div>
       )}
 
-      <form onSubmit={submit} className="mt-7 border-t border-line pt-5">
-        <p className="label">Nouvel objectif</p>
-        <div className="mt-3 grid grid-cols-[minmax(0,1fr)_6rem_auto] items-end gap-3">
-          <label className="block min-w-0">
-            <span className="sr-only">Nom de l’objectif</span>
-            <input
-              className="field"
-              type="text"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Nom de l’objectif"
-              maxLength={40}
-              required
-            />
-          </label>
-          <label className="block min-w-0">
-            <span className="sr-only">Montant cible en euros</span>
-            <input
-              className="field tabular-nums"
-              type="number"
-              min="1"
-              step="0.01"
-              inputMode="decimal"
-              value={target}
-              onChange={(event) => setTarget(event.target.value)}
-              placeholder="Cible €"
-              required
-            />
-          </label>
-          <button type="submit" className="btn-quiet">
-            Créer
-          </button>
-        </div>
+      <form className="inline-form" onSubmit={submit}>
+        <input
+          className="grow"
+          type="text"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Nom de l’objectif"
+          aria-label="Nom de l’objectif"
+          maxLength={40}
+          required
+        />
+        <input
+          className="mono"
+          type="number"
+          min="1"
+          step="0.01"
+          inputMode="decimal"
+          value={target}
+          onChange={(event) => setTarget(event.target.value)}
+          placeholder="Cible €"
+          aria-label="Montant cible en euros"
+          required
+        />
+        <button type="submit" className="btn btn-small">
+          Créer
+        </button>
       </form>
     </section>
   )

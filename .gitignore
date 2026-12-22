@@ -27,3 +27,5 @@ npm-debug.log*
 # Environnement
 .env
 .env.*
+
+.firebase/
